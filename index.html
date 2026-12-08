@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMDY - Progressive Electronic Music</title>
+  <meta name="description" content="EMDY is a Progressive Electronic music artist based in Sheffield, UK.">
+  <link rel="canonical" href="https://emdymusic.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://emdymusic.com/">
+  <meta property="og:title" content="EMDY - Progressive Electronic Music">
+  <meta property="og:description" content="EMDY is a Progressive Electronic music artist based in Sheffield, UK.">
+  <meta property="og:image" content="https://emdymusic.com/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="fonts/syne-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+<!-- HERO: photo + wordmark. Phone: wordmark sits over the photo. Wide screens: photo left, wordmark right. -->
+<header class="hero">
+  <img class="hero__img"
+       src="images/hero-800.jpg"
+       srcset="images/hero-800.jpg 800w, images/hero-1400.jpg 1400w"
+       sizes="(min-width: 900px) 50vw, 100vw"
+       width="800" height="1113"
+       alt="EMDY: one member mid-air above a leather sofa, the other sitting cross-legged on a red floor">
+  <div class="hero__title">
+    <h1 class="wordmark">EMDY</h1>
+  </div>
+</header>
+
+<main>
+
+  <!-- INTRO: tagline + BBC quote -->
+  <section class="band band--orange intro">
+    <div class="wrap">
+      <p class="label">Progressive Electronica</p>
+      <blockquote class="quote quote--centre">
+        <p>"Fascinating - unhinged - and a level of unpredictability that can only be described as volatile. I love it!"</p>
+        <footer>Christian Carlisle, BBC Radio Introducing</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- LISTEN: Spotify embed + CD -->
+  <section class="band band--light" id="listen">
+    <div class="wrap stack">
+      <p class="label label--red">Listen</p>
+      <h2 class="heading">RE-ENCHANTMENT</h2>
+
+      <!-- SPOTIFY: replace this placeholder div with the iframe from Spotify: album page > Share > Embed album > Copy.
+           Keep the iframe's loading="lazy" and remove its fixed width so CSS can size it. -->
+      <div class="embed-placeholder embed-placeholder--spotify">
+        <img src="images/album-200.jpg" srcset="images/album-200.jpg 1x, images/album-400.jpg 2x" width="84" height="84" alt="RE-ENCHANTMENT album cover">
+        <p>Spotify album player goes here</p>
+      </div>
+
+      <a class="button" href="https://emdy.sumupstore.com/product/cd-enchantment-full-album-by-emdy">Buy the CD</a>
+    </div>
+  </section>
+
+  <!-- WATCH: YouTube, loaded only when someone presses play (faster page, no YouTube cookies until then) -->
+  <section class="band band--red" id="watch">
+    <div class="wrap stack">
+      <p class="label">Watch</p>
+      <!-- YOUTUBE: put the video's ID in data-video-id (the part after watch?v= in its URL). -->
+      <div class="video" data-video-id="VIDEO_ID" data-title="Surrender, live at Guitar Shack, Sheffield">
+        <img class="video__poster" src="images/faces-1100.jpg" width="1100" height="752" alt="" loading="lazy">
+        <button class="video__play" type="button" aria-label="Play video: Surrender, live at Guitar Shack, Sheffield">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+      <p class="caption">Surrender, live at Guitar Shack, Sheffield</p>
+    </div>
+  </section>
+
+  <!-- PHOTOS: swipe on phones, arrows everywhere -->
+  <section class="band band--dark gallery" id="photos" aria-label="Photos">
+    <div class="wrap">
+      <p class="label">Photos</p>
+    </div>
+    <div class="gallery__track" tabindex="0">
+      <img src="images/umbrella-600.jpg" srcset="images/umbrella-600.jpg 600w, images/umbrella-1100.jpg 1100w" sizes="(min-width: 900px) 380px, 75vw" width="600" height="829" loading="lazy" alt="On a rooftop: one in a clear raincoat holding an umbrella, the other on a white chair">
+      <img src="images/synth-600.jpg" srcset="images/synth-600.jpg 600w, images/synth-1100.jpg 1100w" sizes="(min-width: 900px) 380px, 75vw" width="600" height="900" loading="lazy" alt="Against a brick wall: one with a Moog Grandmother on his shoulder, the other's face hidden behind a cymbal">
+      <img src="images/faces-600.jpg" srcset="images/faces-600.jpg 600w, images/faces-1100.jpg 1100w" sizes="(min-width: 900px) 560px, 90vw" width="600" height="410" loading="lazy" alt="On leather sofas: faces hidden behind a practice amp and a guitar">
+      <img src="images/robe-600.jpg" srcset="images/robe-600.jpg 600w, images/robe-1100.jpg 1100w" sizes="(min-width: 900px) 380px, 75vw" width="600" height="902" loading="lazy" alt="In a studio lounge: one in a patterned robe playing a melodica, the other at the piano">
+    </div>
+    <div class="wrap gallery__controls">
+      <div class="gallery__dots" aria-hidden="true"></div>
+      <div class="gallery__arrows">
+        <button type="button" class="gallery__prev" aria-label="Previous photo">‹</button>
+        <button type="button" class="gallery__next" aria-label="Next photo">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="band band--light" id="about">
+    <div class="wrap stack">
+      <p class="label label--red">About</p>
+      <p class="body">We call it Progressive Electronica, or if we're feeling especially bold Prog Rave. It's the ambition of 70s prog songwriting with the energy of dance music. Our debut album RE-ENCHANTMENT came out in 2025 and is now on all streaming platforms. Prefer it on CD? <a href="https://emdy.sumupstore.com/product/cd-enchantment-full-album-by-emdy">Get it here</a>.</p>
+      <blockquote class="quote quote--ruled">
+        <p>"EMDY is David Bowie if it was made in the year 3000"</p>
+        <footer>Tom, Guitar Shack and Fluorescent</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- LIVE: swap the placeholder for a list of dates when there are some -->
+  <section class="band band--red" id="live">
+    <div class="wrap stack">
+      <p class="label">Live</p>
+      <div class="gigs">
+        <p class="gigs__empty">New dates soon</p>
+        <p class="gigs__note">Join the list below to hear first.</p>
+      </div>
+      <!-- Example of a date, for later:
+      <ul class="gigs">
+        <li><span class="gigs__date">4 Jul 2027</span> <span class="gigs__venue">Venue name, Sheffield</span> <a href="#">Tickets</a></li>
+      </ul> -->
+    </div>
+  </section>
+
+  <!-- MAILING LIST: replace the form below with the MailerLite embedded form (see the guide), keeping these classes where you can -->
+  <section class="band band--orange" id="join">
+    <div class="wrap stack">
+      <h2 class="heading">Join EMDYfans</h2>
+      <p class="body">New music and gig dates, first. No spam.</p>
+      <form class="signup" action="#" method="post">
+        <label for="signup-email">Email</label>
+        <input id="signup-email" name="fields[email]" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="button" type="submit">Sign me up</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="band band--dark site-footer">
+  <div class="wrap">
+    <nav class="socials" aria-label="EMDY elsewhere">
+      <a href="https://www.youtube.com/@emdy_music">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3-5.2 3z" fill="var(--dark)"/></svg>YouTube</a>
+      <a href="https://open.spotify.com/artist/3oBBoJ4U9yxWldc1TiXgaO">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M6.8 9.4c3.6-1.1 7.8-.7 10.8 1.1M7.4 12.6c3-.9 6.4-.5 9 .9M8 15.6c2.4-.6 4.9-.3 6.9.8" stroke="var(--dark)" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>Spotify</a>
+      <a href="https://www.instagram.com/emdymusic/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4.3" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>Instagram</a>
+      <a href="https://www.facebook.com/emdymusic">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M13.3 22v-7.6h2.4l.4-2.9h-2.8V9.7c0-.8.3-1.4 1.4-1.4h1.5V5.7c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7v2.2H8.1v2.9h2.4V22z" fill="var(--dark)"/></svg>Facebook</a>
+      <a href="https://www.tiktok.com/@emdymusic">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 2.5h3c.3 2.1 1.7 3.6 3.8 3.8v3.1c-1.4 0-2.7-.4-3.8-1.1v6.4a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1V12a2.8 2.8 0 1 0 2 2.7z" fill="currentColor"/></svg>TikTok</a>
+    </nav>
+    <p class="site-footer__name">EMDY</p>
+    <p class="site-footer__place">Sheffield, UK</p>
+  </div>
+</footer>
+
+</body>
+</html>

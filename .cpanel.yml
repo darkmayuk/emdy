@@ -1,0 +1,7 @@
+---
+# cPanel "Git Version Control" reads this file when you press "Deploy HEAD Commit".
+# It copies the site files into the web folder. Change CPANELUSER to the account's cPanel username.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/CPANELUSER/public_html/
+    - /bin/cp -R index.html css js images fonts $DEPLOYPATH
