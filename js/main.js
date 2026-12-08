@@ -1,22 +1,3 @@
-// EMDY - small enhancements. The page works without this file;
-// it adds the YouTube click-to-load player and the gallery arrows/dots.
-
-// YouTube: swap the poster for the real player only when someone presses play.
-document.querySelectorAll('.video').forEach((box) => {
-  const id = box.dataset.videoId;
-  const button = box.querySelector('.video__play');
-  if (!button) return;
-  button.addEventListener('click', () => {
-    if (!id || id === 'VIDEO_ID') return; // not set up yet
-    const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
-    iframe.title = box.dataset.title || 'YouTube video';
-    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    iframe.allowFullscreen = true;
-    box.replaceChildren(iframe);
-  });
-});
-
 // Gallery: arrows scroll one photo at a time; dots show where you are.
 document.querySelectorAll('.gallery').forEach((gallery) => {
   const track = gallery.querySelector('.gallery__track');
@@ -30,9 +11,8 @@ document.querySelectorAll('.gallery').forEach((gallery) => {
   const currentIndex = () => {
     const left = track.scrollLeft;
     let best = 0;
-    slides.forEach((s, i) => {
-      if (Math.abs(s.offsetLeft - track.offsetLeft - left - parseFloat(getComputedStyle(track).paddingLeft)) <
-          Math.abs(slides[best].offsetLeft - track.offsetLeft - left - parseFloat(getComputedStyle(track).paddingLeft))) best = i;
+    slides.forEach((slide, i) => {
+      if (Math.abs(slide.offsetLeft - left) < Math.abs(slides[best].offsetLeft - left)) best = i;
     });
     return best;
   };
@@ -46,8 +26,7 @@ document.querySelectorAll('.gallery').forEach((gallery) => {
 
   const go = (dir) => {
     const i = Math.min(Math.max(currentIndex() + dir, 0), slides.length - 1);
-    const pad = parseFloat(getComputedStyle(track).paddingLeft);
-    track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft - pad, behavior: 'smooth' });
+    track.scrollTo({ left: slides[i].offsetLeft, behavior: 'smooth' });
   };
 
   prev.addEventListener('click', () => go(-1));
@@ -55,4 +34,73 @@ document.querySelectorAll('.gallery').forEach((gallery) => {
   track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
   window.addEventListener('resize', update);
   update();
+});
+
+const signup = document.querySelector('.signup');
+const signupButton = signup.querySelector('button[type="submit"]');
+const signupStatus = document.querySelector('.signup__status');
+const signupFallback = document.querySelector('.signup__fallback');
+let signupRequestId = Date.now();
+
+function showSignupFallback() {
+  signupStatus.textContent = 'We could not confirm your signup here.';
+  signupFallback.hidden = false;
+}
+
+function submitToMailerLite() {
+  const request = new URL(signup.action);
+  request.search = new URLSearchParams(new FormData(signup));
+  request.searchParams.set('ajax', '1');
+  request.searchParams.set('callback', 'mlWebformSubmitted');
+  request.searchParams.set('_', String(++signupRequestId));
+
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    const finish = (error, result) => {
+      clearTimeout(timeout);
+      delete window.mlWebformSubmitted;
+      script.onload = null;
+      script.onerror = null;
+      script.remove();
+      if (error) reject(error);
+      else resolve(result);
+    };
+    const fail = () => finish(new Error('MailerLite did not return a signup result.'));
+
+    // MailerLite calls this fixed JSONP callback in its generated form.
+    window.mlWebformSubmitted = (result) => {
+      if (document.currentScript === script) finish(null, result);
+    };
+    script.onload = fail;
+    script.onerror = fail;
+    const timeout = setTimeout(fail, 15000);
+    script.src = request.href;
+    document.head.append(script);
+  });
+}
+
+signup.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (signupButton.disabled) return;
+
+  signupButton.disabled = true;
+  signupFallback.hidden = true;
+  signupStatus.textContent = 'Signing you up...';
+
+  try {
+    const result = await submitToMailerLite();
+
+    if (result.success === true) {
+      signup.reset();
+      signupStatus.textContent = 'Thanks for signing up!';
+    } else if (result.errors?.fields?.email) {
+      signupStatus.textContent = 'Signup did not go through. Please check your email and try again.';
+    } else {
+      showSignupFallback();
+    }
+  } catch {
+    showSignupFallback();
+  } finally {
+    signupButton.disabled = false;
+  }
 });
