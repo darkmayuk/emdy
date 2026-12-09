@@ -113,20 +113,11 @@ a:hover { color: var(--dark); }
 .quote { margin: 0; }
 .quote p { font-style: italic; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.2; }
 .quote footer { margin-top: 12px; font-size: 17px; }
-.quote--centre { text-align: center; }
-.quote--ruled { container-type: inline-size; margin-top: 10px; padding-top: 22px; border-top: 2px solid var(--dark); }
-.quote--ruled p {
-  font-size: min(38px, 3.9cqi);
-  white-space: nowrap;
-  overflow-x: clip;
+.quote--centre {
+  margin-inline: calc(28px - var(--gutter));
+  text-align: center;
 }
-@supports (font-size-adjust: ch-width 0.43) {
-  .quote--ruled p {
-    font-size: min(38px, 5cqi);
-    font-size-adjust: ch-width 0.43;
-  }
-}
-.quote--ruled footer { color: color-mix(in srgb, var(--grey) 80%, var(--light)); }
+#about .quote { margin-block-start: 16px; }
 
 /* ---------- Buttons ---------- */
 
@@ -177,7 +168,6 @@ a:hover { color: var(--dark); }
 /* ---------- Intro ---------- */
 
 .intro { background: var(--light); }
-.intro .wrap { padding-inline: 28px; }
 
 /* ---------- Listen ---------- */
 
