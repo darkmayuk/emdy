@@ -16,7 +16,7 @@
 
   <link rel="preload" href="fonts/syne-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="images/favicon.png?v=syne-m" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -71,8 +71,8 @@
     <div class="wrap stack">
       <h2 class="label">Watch</h2>
       <iframe class="video"
-        src="https://www.youtube-nocookie.com/embed/uhkEOJPA884?rel=0"
-        title="EMDY - Dreams II / Vincent Cenk (Live at Guitar Shack, Sheffield UK, April 2026)"
+        src="https://www.youtube-nocookie.com/embed/zF7dCwrehoE?rel=0"
+        title="EMDY video on YouTube"
         loading="lazy"
         allow="encrypted-media; picture-in-picture; web-share"
         allowfullscreen></iframe>
@@ -84,16 +84,38 @@
     <div class="wrap">
       <h2 class="label">Photos</h2>
     </div>
-    <div class="gallery__track" tabindex="0">
-      <img src="images/umbrella-600.jpg" srcset="images/umbrella-600.jpg 600w, images/umbrella-1100.jpg 1100w" sizes="(min-width: 900px) 380px, 75vw" width="600" height="829" loading="lazy" alt="On a rooftop: one in a clear raincoat holding an umbrella, the other on a white chair">
-      <img src="images/faces-600.jpg" srcset="images/faces-600.jpg 600w, images/faces-1100.jpg 1100w" sizes="(min-width: 900px) 560px, 90vw" width="600" height="410" loading="lazy" alt="On leather sofas: faces hidden behind a practice amp and a guitar">
-      <img src="images/masked-studio-600.jpg" srcset="images/masked-studio-600.jpg 600w, images/masked-studio-1100.jpg 1100w" sizes="(min-width: 900px) 465px, 82vw" width="600" height="723" loading="lazy" alt="A masked band member steps onto a blue stool while the other stretches across the stools in front">
-      <img src="images/sofa-synth-600.jpg" srcset="images/sofa-synth-600.jpg 600w, images/sofa-synth-1100.jpg 1100w" sizes="(min-width: 900px) 594px, 82vw" width="600" height="566" loading="lazy" alt="One band member in a yellow jumper plays synth on a leather sofa while the other lies beside stacked drums">
-      <img src="images/robe-600.jpg" srcset="images/robe-600.jpg 600w, images/robe-1100.jpg 1100w" sizes="(min-width: 900px) 380px, 75vw" width="600" height="902" loading="lazy" alt="In a studio lounge: one in a patterned robe playing a melodica, the other at the piano">
-      <img src="images/blue-stools-600.jpg" srcset="images/blue-stools-600.jpg 600w, images/blue-stools-1100.jpg 1100w" sizes="(min-width: 900px) 754px, 82vw" width="600" height="446" loading="lazy" alt="Both band members kneel on blue stools facing each other, one wearing a red and green wrestling mask">
-      <img src="images/sofa-motion-600.jpg" srcset="images/sofa-motion-600.jpg 600w, images/sofa-motion-1100.jpg 1100w" sizes="(min-width: 900px) 402px, 82vw" width="600" height="837" loading="lazy" alt="A motion-blurred figure in a yellow jumper leans forward while his bandmate balances on a leather sofa">
-      <img src="images/drum-and-synth-600.jpg" srcset="images/drum-and-synth-600.jpg 600w, images/drum-and-synth-1100.jpg 1100w" sizes="(min-width: 900px) 376px, 82vw" width="600" height="895" loading="lazy" alt="One band member plays a synth on the blue stools while the other raises a drum in a wrestling mask">
-      <img src="images/synth-600.jpg" srcset="images/synth-600.jpg 600w, images/synth-1100.jpg 1100w" sizes="(min-width: 900px) 380px, 75vw" width="600" height="900" loading="lazy" alt="Against a brick wall: one with a Moog Grandmother on his shoulder, the other's face hidden behind a cymbal">
+    <div class="gallery__stage">
+      <div class="gallery__track" tabindex="0">
+        <a class="gallery__photo" href="images/faces-full.jpg" data-width="3000" data-height="2050" aria-haspopup="dialog">
+          <img src="images/faces-600.jpg" srcset="images/faces-600.jpg 600w, images/faces-1100.jpg 1100w" sizes="auto, (min-width: 900px) and (hover: hover) min(880px, 65vw), 100vw" width="600" height="410" loading="lazy" alt="On leather sofas: faces hidden behind a practice amp and a guitar">
+        </a>
+        <a class="gallery__photo" href="images/umbrella-full.jpg" data-width="2171" data-height="3000" aria-haspopup="dialog">
+          <img src="images/umbrella-600.jpg" srcset="images/umbrella-600.jpg 600w, images/umbrella-1100.jpg 1100w" sizes="auto, (min-width: 900px) and (hover: hover) min(880px, 65vw), 100vw" width="600" height="829" loading="lazy" alt="On a rooftop: one in a clear raincoat holding an umbrella, the other on a white chair">
+        </a>
+        <a class="gallery__photo" href="images/blue-stools-full.jpg" data-width="3000" data-height="2229" aria-haspopup="dialog">
+          <img src="images/blue-stools-600.jpg" srcset="images/blue-stools-600.jpg 600w, images/blue-stools-1100.jpg 1100w" sizes="auto, (min-width: 900px) and (hover: hover) min(880px, 65vw), 100vw" width="600" height="446" loading="lazy" alt="Both band members kneel on blue stools facing each other, one wearing a red and green wrestling mask">
+        </a>
+        <a class="gallery__photo" href="images/synth-full.jpg" data-width="2001" data-height="3000" aria-haspopup="dialog">
+          <img src="images/synth-600.jpg" srcset="images/synth-600.jpg 600w, images/synth-1100.jpg 1100w" sizes="auto, (min-width: 900px) and (hover: hover) min(880px, 65vw), 100vw" width="600" height="900" loading="lazy" alt="Against a brick wall: one with a Moog Grandmother on his shoulder, the other's face hidden behind a cymbal">
+        </a>
+        <a class="gallery__photo" href="images/sofa-synth-full.jpg" data-width="3000" data-height="2829" aria-haspopup="dialog">
+          <img src="images/sofa-synth-600.jpg" srcset="images/sofa-synth-600.jpg 600w, images/sofa-synth-1100.jpg 1100w" sizes="auto, (min-width: 900px) and (hover: hover) min(880px, 65vw), 100vw" width="600" height="566" loading="lazy" alt="One band member in a yellow jumper plays synth on a leather sofa while the other lies beside stacked drums">
+        </a>
+        <a class="gallery__photo" href="images/robe-full.jpg" data-width="1995" data-height="3000" aria-haspopup="dialog">
+          <img src="images/robe-600.jpg" srcset="images/robe-600.jpg 600w, images/robe-1100.jpg 1100w" sizes="auto, (min-width: 900px) and (hover: hover) min(880px, 65vw), 100vw" width="600" height="902" loading="lazy" alt="In a studio lounge: one in a patterned robe playing a melodica, the other at the piano">
+        </a>
+        <a class="gallery__photo" href="images/drum-and-synth-full.jpg" data-width="2011" data-height="3000" aria-haspopup="dialog">
+          <img src="images/drum-and-synth-600.jpg" srcset="images/drum-and-synth-600.jpg 600w, images/drum-and-synth-1100.jpg 1100w" sizes="auto, (min-width: 900px) and (hover: hover) min(880px, 65vw), 100vw" width="600" height="895" loading="lazy" alt="One band member plays a synth on the blue stools while the other raises a drum in a wrestling mask">
+        </a>
+        <a class="gallery__photo" href="images/sofa-motion-full.jpg" data-width="2150" data-height="3000" aria-haspopup="dialog">
+          <img src="images/sofa-motion-600.jpg" srcset="images/sofa-motion-600.jpg 600w, images/sofa-motion-1100.jpg 1100w" sizes="auto, (min-width: 900px) and (hover: hover) min(880px, 65vw), 100vw" width="600" height="837" loading="lazy" alt="A motion-blurred figure in a yellow jumper leans forward while his bandmate balances on a leather sofa">
+        </a>
+        <a class="gallery__photo" href="images/masked-studio-full.jpg" data-width="2490" data-height="3000" aria-haspopup="dialog">
+          <img src="images/masked-studio-600.jpg" srcset="images/masked-studio-600.jpg 600w, images/masked-studio-1100.jpg 1100w" sizes="auto, (min-width: 900px) and (hover: hover) min(880px, 65vw), 100vw" width="600" height="723" loading="lazy" alt="A masked band member steps onto a blue stool while the other stretches across the stools in front">
+        </a>
+      </div>
+      <div class="gallery__peek gallery__peek--prev" aria-hidden="true"></div>
+      <div class="gallery__peek gallery__peek--next" aria-hidden="true"></div>
     </div>
     <div class="wrap gallery__controls">
       <div class="gallery__dots" aria-hidden="true"></div>
@@ -102,13 +124,23 @@
         <button type="button" class="gallery__next" aria-label="Next photo">›</button>
       </div>
     </div>
+    <dialog class="gallery__viewer" aria-label="Full-size photo">
+      <form class="gallery__viewer-controls" method="dialog">
+        <div class="gallery__viewer-zoom">
+          <button class="gallery__zoom-out" type="button" aria-label="Zoom out" disabled>−</button>
+          <button class="gallery__zoom-in" type="button" aria-label="Zoom in" disabled>+</button>
+        </div>
+        <button class="button" type="submit" autofocus>Close photo</button>
+      </form>
+      <div class="gallery__viewer-photo" role="region" aria-label="Photo viewing area" tabindex="0"></div>
+    </dialog>
   </section>
 
   <!-- ABOUT -->
   <section class="band band--light" id="about">
     <div class="wrap stack">
       <h2 class="label label--red">About</h2>
-      <p class="body">We call it Progressive Electronica, or (on a bold day) Prog Rave. It's the ambition of 70s prog songwriting with the energy of dance music. Our debut album RE-ENCHANTMENT came out in 2025 - <a href="https://emdy.sumupstore.com/product/cd-enchantment-full-album-by-emdy">get the CD here</a>. Mark and Richard are now writing a new set of songs, bringing epic ambition and energy to their all-live duo, and creating shows that are like nothing else.</p>
+      <p class="body">We call it Progressive Electronica, or sometimes just Prog Rave. It's the ambition of 70s prog songwriting with the energy of dance music. Our debut album RE-ENCHANTMENT came out in 2025 - <a href="https://emdy.sumupstore.com/product/cd-enchantment-full-album-by-emdy">get the CD here</a>. Now Mark and Richard are writing a new set of songs, bringing epic ambition and energy to their all-live duo, and creating shows that are like nothing else.</p>
       <blockquote class="quote quote--ruled">
         <p>"EMDY is David Bowie if it was made in the year 3000"</p>
         <footer>Tom Jackson, Fluorescent</footer>
@@ -120,7 +152,7 @@
   <section class="band band--red" id="live">
     <div class="wrap stack">
       <h2 class="label">Live</h2>
-      <p class="gigs">We're currently booking for 2027 - join the email list below to be notified</p>
+      <p class="gigs">We're currently booking for 2027 - join the email list below to hear about our shows</p>
       <!-- Example of a date, for later:
       <ul class="gigs">
         <li><span class="gigs__date">4 Jul 2027</span> <span class="gigs__venue">Venue name, Sheffield</span> <a href="#">Tickets</a></li>
