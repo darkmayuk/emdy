@@ -39,7 +39,7 @@
   --band-pad: 48px;   /* top/bottom padding of each coloured band */
 }
 
-.intro, #join, .socials { --light: #F0C05C; } /* warm jumper yellow */
+.intro, #join, .site-footer a { --light: #F0C05C; } /* warm jumper yellow */
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -375,10 +375,11 @@ html:has(.gallery__viewer[open]) { overflow: hidden; }
   padding: 6px 0;
   font-size: 14px; text-decoration: none;
 }
-.socials a:is(:hover, :focus-visible) { color: var(--light); }
+.site-footer a:is(:hover, :focus-visible) { color: var(--light); }
 .socials svg { width: 26px; height: 26px; }
 .site-footer__name { font-family: var(--display); font-weight: 800; font-size: 26px; }
 .site-footer__place { font-size: 17px; color: var(--light); }
+.site-footer__email { display: inline-block; margin-top: 8px; font-size: 17px; }
 
 /* ---------- Wider screens ---------- */
 
