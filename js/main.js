@@ -179,7 +179,7 @@ const signupFallback = document.querySelector('.signup__fallback');
 let signupRequestId = Date.now();
 
 function showSignupFallback() {
-  signupStatus.textContent = 'We could not confirm your signup here.';
+  signupStatus.textContent = 'Your browser blocked the signup. Use this link instead:';
   signupFallback.hidden = false;
 }
 
